@@ -1,0 +1,33 @@
+server:
+  port: 8088
+
+spring:
+  application:
+    name: wlx-oj-agent
+  ai:
+    dashscope:
+      api-key: sk-63b03f8a3c834f53bfa3236784830c22
+      chat:
+        options:
+          # 使用通义千问模型
+          model: qwen-plus
+
+  # Redis配置
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      database: 0
+      lettuce:
+        pool:
+          max-active: 8
+          max-idle: 8
+          min-idle: 0
+          max-wait: -1ms
+      timeout: 3000ms
+
+# 日志配置
+logging:
+  level:
+    com.wlx.agent: INFO
+    com.alibaba.cloud.ai: DEBUG
